@@ -1,29 +1,30 @@
-name: my ci cd pipeline
+name: Java CI Pipeline
 
-on: 
+on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
 
-  jobs:
-    build:
-      runs-on: ubuntu-latest
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Checkout
-          uses: actions/checkout@v4
-        - name: java setup
-          uses: actions/setup-java@v4
-          with:
-            distribution: temurin
-            java-version: '17'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-        - name: build-code
-          run: mvn clean package
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-        - name: run tests
-          run: mvn test
-            
+      - name: Build Application
+        run: mvn clean package
+
+      - name: Run Tests
+        run: mvn test
